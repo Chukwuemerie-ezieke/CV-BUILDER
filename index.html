@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmony CV Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, expert, encouraging — Harmony Digital Consults' careers adviser.
+   IDEA: a typesetter's proof desk — your CV is a real A4 sheet being set while you write.
+   PICTURE: the live A4 page on the brand's deep-teal desk, page breaks marked in gold.
+   COLOUR and TYPE: Harmony brand — deep teal #003e51, teal #01696F, accent #0a8f8f, logo gold #e4b139; Plus Jakarta Sans, Spectral in the classic CV.
+   LAYOUT: compact brand band, then editor column + desk with the sheet; stacks with an Edit/Preview switch below 980px. */
+:root{color-scheme:light dark;--sea:#003e51;--sky:#2fb8b8;--pink:#e4b139;--teal:light-dark(#01696F,#46cdcd);
+--bg:light-dark(#f5f7f7,#0e1a1b);--ink:light-dark(#1a2e2f,#d4e4e5);--soft:light-dark(#5a7172,#8aabac);
+--card:light-dark(#ffffff,#142223);--field:light-dark(#ffffff,#1a2c2d);--line:light-dark(#d0dada,#2a4243);--tint:light-dark(#e0f0f1,#152627)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+.top{background:var(--sea);color:#fff;padding:18px max(4vw,16px) 22px}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.brand svg{flex:none}
+.top h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:16px 0 6px;font-weight:700;letter-spacing:-.02em;text-wrap:balance;max-width:22ch}
+.top p{margin:0;color:#cfe6e7;max-width:60ch}
+.tagline{color:var(--pink);font-weight:600;font-size:14px;margin-top:2px}
+.logo{width:40px;height:40px;border-radius:9px;background:#fff;padding:2px;flex:none}
+.toprow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px;text-decoration:none}
+.btn:hover{border-color:var(--soft)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:#003e51}
+.btn.teal{background:#01696F;border-color:#01696F;color:#fff}.btn.teal:hover{background:#015358}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.ai{border-color:var(--teal);color:var(--teal);background:transparent}
+.btn.ai:hover{background:var(--tint)}
+.btn.ghost{background:transparent;font-weight:500}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn.onsea{background:transparent;color:#fff;border-color:#2f6b78}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+.editor{padding:24px max(3vw,16px) 40px;display:grid;gap:14px}
+.notice{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--tint);border-radius:10px;padding:10px 14px;font-size:14px}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+details.card>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:17px;min-height:52px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);transition:transform .2s}
+details.card[open]>summary::after{transform:rotate(-135deg)}
+.body{padding:0 18px 18px;display:grid;gap:12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--soft)}
+.full{grid-column:1/-1}
+input,select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--field);min-height:44px}
+textarea{resize:vertical;line-height:1.5}
+.hint{font-size:13px;color:var(--soft);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.entry{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:12px}
+.entry h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:36px;border-radius:99px;border:1px dashed var(--teal);background:transparent;padding:0 12px;cursor:pointer;font-size:14px}
+.chip:hover{background:var(--tint)}
+.err{color:light-dark(#b3261e,#ff8a80);font-size:14px;margin:0}
+.result{border-radius:12px;background:var(--tint);padding:16px;display:grid;gap:10px}
+.score{display:flex;align-items:center;gap:14px}
+.score b{font-size:40px;line-height:1;font-weight:700;color:var(--teal)}
+.meter{flex:1;height:10px;border-radius:9px;background:light-dark(#c4e3e5,#1e3536);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.result h4{margin:4px 0 0;font-size:14px}
+.result ul{margin:0;padding-left:20px}
+.desk{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sea);padding:20px max(2.5vw,14px) 40px}
+.deskbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:#fff;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid #2f6b78;border-radius:10px;overflow:hidden}
+.seg button{min-height:40px;padding:0 12px;border:0;background:transparent;color:#cfe6e7;cursor:pointer;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:#fff;color:var(--sea)}
+.sw{display:flex;gap:6px}
+.sw button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--pink)}
+.pageinfo{font-size:13px;color:#cfe6e7}
+.wrap{margin:0 auto;position:relative}
+.paper{transform-origin:top left;width:794px;position:absolute;left:0;top:0;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.paper .cv{position:relative}
+.paper .cv::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 1121px,rgba(228,177,57,.9) 1121px 1123px)}
+.mswitch{display:none}
+.lower{background:var(--tint);padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.lower .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+.lower h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;font-weight:500}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(0,30,40,.6)}
+.dlg{padding:22px;display:grid;gap:12px;max-height:88vh;overflow:auto}
+.dlg h2{margin:0;font-size:22px;line-height:1.15}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-weight:400;font-size:14px}
+.check input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px}
+.dlg details{font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.dlg details summary{cursor:pointer;font-weight:600;min-height:32px}
+.dlg details p,.dlg details li{color:var(--soft)}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;padding:12px 14px;min-height:60px;border-radius:12px;border:1px solid var(--line);background:var(--field);cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt b{grid-column:2}.opt span{grid-column:2;font-size:13px;color:var(--soft)}.opt svg{grid-row:1/3;align-self:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--sea);color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;z-index:9;transition:transform .25s;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#toast.on{transform:translateX(-50%) translateY(0)}
+#toast button{color:var(--sky);background:none;border:0;font-weight:700;cursor:pointer;min-height:36px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:979px){.work{grid-template-columns:minmax(0,1fr)}.desk{position:static;height:auto;min-height:70vh}
+.mswitch{display:flex;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px max(3vw,16px);border-bottom:1px solid var(--line);gap:8px}
+.mswitch button{flex:1}.mswitch button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.work.show-preview .editor{display:none}.work:not(.show-preview) .desk{display:none}
+.lower .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}.top h1{font-size:28px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<style id="cvcss">
+.cv{width:794px;min-height:1123px;background:#fff;color:#1b2230;font:13.5px/1.5 "Plus Jakarta Sans",Arial,sans-serif;padding:54px 58px;--a:#01696F}
+.cv h1{margin:0;font-size:32px;line-height:1.08;font-weight:700;color:var(--a);letter-spacing:-.01em}
+.cv .role{font-size:16px;color:#3c4656;margin-top:4px}
+.cv .contact{margin-top:10px;color:#3c4656;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.cv section{margin-top:18px}
+.cv h2{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--a);border-bottom:1.5px solid var(--a);padding-bottom:3px}
+.cv p{margin:0}
+.cv .item{margin-bottom:12px;break-inside:avoid}
+.cv .it{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.cv .it strong{font-size:14px}
+.cv .date{white-space:nowrap;color:#5a6474;font-size:12.5px}
+.cv .sub{color:#3c4656;font-style:italic}
+.cv ul{margin:4px 0 0;padding-left:18px}.cv li{margin:2px 0}
+.cv .tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cv .tags li{margin:0;padding:2px 9px;border-radius:5px;background:rgba(255,255,255,.14);font-size:12.5px}
+.cv.t-modern{display:grid;grid-template-columns:250px 1fr;padding:0}
+.cv.t-modern aside{background:var(--a);color:#fff;padding:48px 26px}
+.cv.t-modern aside h1{color:#fff;font-size:28px}
+.cv.t-modern aside .role{color:rgba(255,255,255,.85)}
+.cv.t-modern aside h2{color:#fff;border-color:rgba(255,255,255,.5)}
+.cv.t-modern aside .lines p{margin-bottom:4px;overflow-wrap:anywhere;font-size:12.5px}
+.cv.t-modern aside ul:not(.tags){padding-left:16px}
+.cv.t-modern main{padding:48px 40px 48px 34px}
+.cv.t-modern main section:first-child{margin-top:0}
+.cv.t-classic{font-family:"Plus Jakarta Sans",Arial,sans-serif}
+.cv.t-classic header{text-align:center;border-bottom:2px solid var(--a);padding-bottom:14px}
+.cv.t-classic h1{font-family:Spectral,Georgia,serif;font-weight:600;font-size:34px}
+.cv.t-classic .contact{justify-content:center}
+.cv.t-classic h2{font-family:Spectral,Georgia,serif;font-size:16px;font-weight:600;border-bottom:1px solid #c8ced8}
+.cv.t-ats{font-family:Arial,Helvetica,sans-serif;color:#111}
+.cv.t-ats h1{color:#111;font-size:28px}
+.cv.t-ats h2{color:#111;border-color:#111;font-size:13.5px}
+.cv .empty{color:#8a93a3}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandrow">
+    <a class="brand" href="https://harmonydigitalconsults.com.ng" target="_blank" rel="noopener" style="text-decoration:none"><img class="logo" alt="Harmony Digital Consults" width="40" height="40" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAA0A0lEQVR42u19d3gc1dX3OffOzDbtqvdmS+6944bp1RgIYAgJ8IaWkEJPI4WWEEpCgFCSECAQIBBKKDaYYhtwwTbuchHulmxJVm9bZ+695/vj7q5lW4K83/dBhNnz6HEZ7czOzO+efu45qJSCFB21hCz1Do5qohTARzmlAE4BnKIUwClKAZyiFMApSgGcohTAKUoBnAI4RSmAU5QCOEUpgFOUAjhFKYBTlAI4BXCKUgCnKAVwilIAp+hLJeNr9bSKCAAQEVMAHx1ERAqAiBCAM8YZ00eFUgSACOxohxuPsrroJKIAwBljh4K3r7NTKCrPSO95nIhkHG9kAEcZ3l95gImIErKXIzJ2iFVxoDu4o6VlXX3Duvr6qqamXR1dCmhgduaovJwJBQXjCwqG5+QWBwKHiXGpFBwteH/1ACYCAtKIMkR+KKKtodCO5tb1dXXr6hqqGpt2trW1BYPgCEAAjoAIiGCwuHFpGBleb0V29ui83An5+ePyC4ZmZ+en+Q/BWymZ+C78CsL9FQCYNJsSEQFjhyPaFYnubGzeUNewZn/dprq67S2tTcEgCBHHEgCQgJvc4y5KTxtbXOgyzY1NTbWdXXY0DFIBADDU2hhcZpbPNzg7Z0xh4aS8/DHZuYOzsrK93p5fJ5VSRKgtta8C3P0R4J6IIoLBec/fhqOxXc2tVXUNa/fUbtxXt62xub6zk4QAIEAABEAEwwCPqyAzfUhuzvjCgknlZaMLCiqzM9NcLgCIOWJ3e9vmxqZ19fUbDhyobmvd39Ul7RgQAQNgDBgDhsB4ns83LCd3Yn7h+PyC0Xm5lZmZfre7580Ipah/493vAJZKGZwBHHxXthB7mlo2729Yu6d2/d7abY3N+zq7RcwGKUEvAQZgcHBb2Wm+itzsMaUlE8tKxpUUDSvIy/R4Drs4ARiHyoCQbe9sba06cGBNfUNVU+P29raGYJDsGMRfjJYEyAxe7PMNzcubUFQ4sahoTEFBRUamZfCeykMoxRjDFMB93g2ihmF/S9vWffVr99Su21W7pe5ATVt7LBYDKQEBGAJHYBwMnp7mG5SfN6akcOLAsrHlJUPycvP8aX1q0ASHaQnRlxbviEZ3tLZuaGhYU19f1dC4s729JRQGxwFSQAkJYXLL4ynPSB+Rkz0hr2BSYeGovPyS9IA28bQNnwL4cGMYEbvCkeuf+teqHbv3tbSFQmFwtCoFQATOwDJ9ab4BuVmjyksmDiwfX1Y8vDC/OCvj/9EG/my8W0KhHa2t6w80rtlft+nAgZ1tbR1aeTMAQCACRUCY5vGWB/zDcnLumX1GZVamImL9Q2D3I4AZY3Vt7SWX3wxSAkMQAkzD7fOV52UPLy2aMLB0wsDyEcWFZdmZnLNevNgEm/5/tNKP9KTrOru2Njeva2hY19iwubF5b1t7OBgG2wGOwDmEQgtvuO6kQZVCKd4/AO5fkSyGLDOQ1tnROXxgyQXTJ48pLx1VVjQwL9fsoeqEUlHHIQCWMG0AAAEIQAHw3hhU0iGLWH8YEnr+SHnKAHlClSqlkpETg7Hi9EBxeuCUQZValextb996oGljfcO87dvW1dWTz2vq87RxkAK4Vw5S4cjc6ZNvu+icg6BKSQScMcbQYOwwK+kwSXDEokGG/P/iNhxSDJAhcoAkWkopRaQFhsFYZXZ2ZXb2nJHDK7Kzvv38C8BRUf96nf0LYNTqlmEoFhVSCqlMgyMiQ2Sc7W/v+PX8d4ExzpAQCUi7sIiIHIVtjykpumnGTKWUZuu42A8Hf7V+FZBCIoq7UvosUlqJAgCiwZnfNLMMa4g/c3RGzuBApsm4ZlO9SpJmYFL2KgBSypHS4DwiJQAC9Tt+6W8cjFpuMsYMzonib1ZL2I5w5OkPlgFnYDAwOCACqLj9ZXAIh6aNHX3TjJl0qOxtiUae3rhW21KACKiXRcIehsQ/EAAIiAAZs1xD/BmnFZZ9c8DQqTmFWi+wI9S7dn85YwZjiKi/IQXw55haEOeoXoSwwZnl8yrOJBI5DhiMe9IQERhyziSQ3+U68iwOYHAr7i5rKcEItOLWljBSPOyFB3X2p+2tn7YceKh6/ezSitvGTJuclact7T5t44Rq6G8Qs/7GwD1f1pHaVBEJ28myrIcuPO+K6ccox1EAUikplZCqd4+AQDhCCCmFFFIKJYVUQiqhlFKkgBSBAlBAkkAqkkQIwLhhmB4E4609O6fN/+dP1ywRRJwx+Rk+bv9j3/6ng7WFqwjiUNFhYRCDMdEdPG/mMdfNmiFJvVG9vTUcZpwn/NE+WEsSUNw5jsc/EYGBkiIhsfURDowZiESklBKKAIhzUyn1+zXLVjU3/PP4s4o9vl5dIOqvMPc3HUxABNQ7LyKgkgot1/wNm6pPPO79XbvbOzq5y1JKASIQUW9n6dhSXI1jIrQJymB8RG4+5xwRGGJUqSY71mpHRDQCisAwOTCppAQFBKbbt6Rmz3Hz//nO6RcO8qf3gjFpDcz6W0C6/7lJSmNMvcpvkoSG0VB3YNH2HS9vqlZRm5smEQFn0LeCRKGIIQISAgAxYopElte99My5AcuVVP+djl0T6v60u+Ptmh0v7fo0Gokwt0cnPRxBhuXZ1dx62rwXlp57SaE3TSl1+NcpAlT9jYVZfxPRcXO0j0g1IoJSaBgmN3ycgyKQKr4giPo6kQSBUCQVSEIFoBRIpSQJUgCgSCkiRZRhudpj0Xf37Pz2gOGrz77kmtETVSRCihghKCUcYRjW7qaWue++IZQ8TBgzQJAEQoFKAfx5CEPPXFLPe9UsQ7qKg5QGjEiHkuOs3xvfIykNKkkFSoEiUEBSJT+edKsG+NL+/unG01577uqP3rmocuibsy9MY0w5DlMIkoQjTZfn4+3b7li1jDOmDgmQEZAC6neGVr8rm40HEQ+NVWkATM45Q0UEBIpIo0WKQFLcB6VeRT6R1IYbof6wJNCL4zDxQFCWFhiRkcu4uXL//hNeenr1gdolZ1+cY7iU7SABSCVswU3PfSuWbW1t5own10jCFqf+ZmT1NxGtHVQ0uNED2Ti5DcPNDVBxXBEQiRghJ9AHe2UgBojayNLRakXJHzr0qyUphizb5VVCmqZlmN7fLH7vya3rF5xzoQuASYUKSBICc8L2XZ+sxB4rCrUO7kv4pAA+KKEBAMARoheDkDEj7vOAjl+SLZzubtkdJKmAAImSnJz8UVqAEx003+LcrHrFwiQGkpQkIZXlz3p0+ZLlB/Y9fOLpMhRmhKBISoWm9UpV1bbWFoMxvU5U/OKJUFwK4M9wkgAgEo30KmyVkvpTSCAckeb1PP+97/xu7rmmIi1yEYDpBINONwEgJcXyQd4FmcgAH+G5kiKQgJJAkSOE4Qnc8N7b43NzTxw0TIYinJAUcWB2d+jZTVWQKOjUS6kvKZIC+NBYhy7H6jVqkLCyGEIwHJ40tPJbUybecvpJlfm5YNuah4UioZQgkonroDa2pQJJSSmNqg9eo4SGlrrGGsFWd65afuvU6SAVKQWKiAgNc/6O7YookdqiuEnfz5Rwv/ODKaFie+fwuBVDklTA7Vq2vmr5rj3bDjTt2LuPpfmW79wz8p77lVSJQklkjMX01RCAIUdGShESSIVEvQMsEvY2EQJIEMxyz/9066+mTJ9cWra6Zi93eaQQyHl1Y9Pejo6KzMxEnCOh6VMA94kuaXNUqd4FHSJDLZ+JyDKMSEfngk3Vu1panUjEcGeEItHqmrpkQhAYAkPgHC0TGJKQIhIFgzOXBYqoz7AyQtw+j/+PMxTB2Lu7d100fMTqnTslt72mGbYd245+2tqiAUYA0AG1lJH1OVZ031FlRADSiVyKOYJzA5D7LNPFGNiOiMYgZif0OAEpUBIUgZJkxygScRFdN2vGMaWlKuaAIhSqd27TklzGFSpqG43zJbW1E4uKQKiTKyt3XXv9T6ZPh0iktqszbppxpo24/oZwP+PghDPba+kpETAEEgIYG19aMm/1ZgBo6Q7+6MRZs0cOs1wWAEgixKTRQwSIjCGCbTvl2ZnTBw5YX1c/4YGHwWDUl75MGmJEyJDi687Y3d7ut0x0WYogw+PxWC4A3NfdHXfhTDPhB6d08H8iWHrLB3NEISTY9pu/uGHZ1u1L1lexzIy/LFr2xpoqw+R6Z4lCQMYAkRLFIcCQAJSU6V73/xwz6Z3qHSAJoO+YYsKPAgCyHeBMggCSwWiUM5YeCCzesuWXixc9s6kKGO+KROOrQulIFqaSDZ+rhrWggyMDHY5SjpCv/ORHG3fV3Pr0SywjQAThaGxXV11c+TEE0wBEQBav3zAYMBb/LdG6HXuAc3S7SDgkelfCOmTNCJRwSjLSX77worru7m+/8pKUymDMIELEYDRmSAVColQJgJU2sijFwZ9tZGkDp1fglaL3f3Hdax+vuee5V43sDKnzg0pmZmfqjwipQlKQzkkQASJyTgjEuBb7zLKUvpCCvjhYZyMYEUXsicMKjykpAYCCQEZExIRUwUiUFHkYV0IBQb4vXmfPGQNAkFL0FqJJAdwz4KcSudWDfjAiKqIsn/d3r8x/8MU3jOwMRUDCRlJPXXuV1zBjUhiIAa+nPD+X4qYjKiCD8x0Hms792zMEqBCUAgJgDD8jIkFKgVRSKG5ZCzZULZg8qSkUrampnTJscHsoHA1GuMU4UDBqA+eFgfhWRCElKAVAUqoUwJ9tRiMAOFIeFsPijO1uaHrwtQU8kMYQpGNzIV799U0bdtXe9cJrZprH7gqeNnX8/J9ff9glXZyjJEICXYipdaSOe/SpgxVJxRBioeDymtrOiI3B8KDMrLrOTggGi8qKEVikOwiEZYH0uOkttVInSkWyPicWjQhAtu30+mu3xyMdx25p48J549ab123fe/vfXxSWGRNKKGlLpYgcIaVSUilHSkUUdRyQCqQEKePRRKlAKlS9BzpQ0cFYB6DXMF0MVVf3rIED19c1QDQ6vri4qTMIoaiPm0Oys+NnUTwznTKyPj+UBYlq5MOMLCIQtu01jGvOn3Pa1AkLN2z5/XOvmDlZQirEeHcVhkiIyVqLeAWNJEACBMRE5axSfVYHKBXPJyIyBY6U7aHI3DNOLQ9k/OLleeDxTCgoeGb5GnDEmPz8sswMRwjTMEhntPofB/e/mqyktXXkvXImOru/f9Gc+793CRGce89jzJ8mhUy4vSAV9aHXCYCQJy7LED7DyNJQSeKciWCYSXXbqSe9tnHTN598rqO1beyQiljU2bO/HgjPGjMKAIQiE4BjCuD/EN94gXrvkQ7mslZU79hSW7fi010Ui0KyShJAR516t8yVAiRQLA6gwrjQ7kNEoyKTsWhLyxlTp1wwdvTVTz773qZq8LrRZBeNHfPYwuUIaHrcF04YB4lND5RYRv1NIPYvgKVSUhEg65UPhFKGy7Vm644J199q2w4YDDkHbTQrBUphnykKpeOccYBRR5upF14HUEKSkNHGlm+feOy958856/7HNuzcbWUE7O7ua88+46Pq3fsbm4DkOZPHDcrNETJeeqdzJCkO/hxyW6bHNDsAgqEIwOH78xCAlEKX5UjJTE6QKFZVCcOYVJ8iGumgRkdAAhMP2RpKAAxZJGav2b3Xx40/fvdbswYPOvHOB7Y3HACXyw4Gfzj71OaWzndXrTXTvOQ4v559GvVQK53dIZASGDcYTwH8WQC7DAMI2ruD0Nv2bV2TzhkjvSUYCQDioln2Hn1UikhKva8tvnWUMYo5rR3dUikhpVIKkSkgi/O6jo7vTp9y1fEzP9m5d/Kv7gl2B4FkRW7mhTOnrdux9711G12Z6bHWthvmzhldWiyk5IxpG6A9FAYiZCzgcacA7k3zIRKR27LS03xAsL+5VUhl8N5kdbzAXZ+RELwEoBT1tZk9zsFMV0aTsLMD/otnTvFZlsE59GjyYjI+rrjo7Pse2Vm9E9I82en+cyePz8/MeuHDFXvqDlgZgVhH56hhg3973hx5sC4aAWBfWwcAeNxWVpoP+lN3rX7EwVIpg/Oi7IyNiPsaW+pb2srycw7f70WJlgtAQHEOxkR0AlQfIjrOwQAInHMnGPrDD77zneOm721qeeqdD5hlCqkau4LVdQ2ba/d3Njddfd7s846ZsLW2bkh+7sba+iffWwZIpj/NDoayfL6XfnSVz2XJxCZVzhEAttbUAVCGz5ubEYD+VHnXjwDWzDpyQNkCtiLc3b1pT21Zfg4pAo49lF3PAnfty2LCkCXqy/ORihINWEgRAFuwpmpcaclvX3371fnvgc8Tt8K4AQyzc3Mfv/oyADj2l/f+ccV6EAK9HoMzp6vb7/W+/ovrhxfla+EMiS3ITR1d1fvqgKg0Nzvd60luUE4B3IsRO2V4BRgMhLNw/abZUyf0vaGsxzk6w99Xpk4n/wkICYCklGiZLy1a9tKSlaCUmZ/bQ1srAGrt7D7l9vulomXrqtDn5ZaHSDmtHQNKi/91y3VTKssdKZMtBpQiRFi1Y3dbWzsoOaFiQFIUpUKVRwDMGABMGTbIE0gDw3h7xVpbSINzOgJaRGSMcc4NbnDOGeOJ/DEeGTVRyY0tem8oESnJLBMADMvSv5JKOUJIKaVUYJgLP1n/wdqNpj+NAYhQWHZ2zz1hxqr7b59SWS56oJsIrsKry1eD4wDCsSOG9HIbKQ5OhhWlUuUFeZOGDlq2esP23bXLN1UfP26UkhJZXAZzzhmRlAocJ94IjTNgXJocpLQ41xtZ4q8YD5pfhsEPpmoJEYEQRSQab3rIOXNZOuJo63yfbTvRGACNGFxx6yUXXDRzMgAkJXNSp3DGWrq6561cC5z5vJ7jRg4FAM5SAPdBSinO2Nzjpy1dvcFAfOyNd08YPyopeBVRpLMbOM/IyhiYnzuoJH9QYV5FUX5BRrrP7c70eYpzshHBMOK9NYRUQOA2jYDL6mpqAcuMywBEkBI87lGVA6cPr5w4uGJQYV5+RrrX5SKirnCkqaNzR/2B9Tv2TBk66LKTj3VbppQKEQ5roSUVmQb7x8JlbQeakeMpYycWZWdKKRnrT3KxX3W6U0ScYUNrR9lF3xdt7SDl/L/cM3vaJEcI0+CN7V1/e/ej6cMGjygrKshKP/L0cMzuDIUNztPcLo/LSh7fXd/02rKVr328BjjnCMIRlcWFV5950vThg3u23OrL9BNSHqlTtTiI2M7I7/2s9sABcsS8e3551pTxh3F5b8FY/LoBTD0y/EiAjLG/zV+8dXctAxg5eOAVZxwnlWIAyA4aDUQKkUVte3t9U01jy96m5uaOjnDM7gpFQrYdsx0AyM9InzF88Oyp49MP7Rjbkz7YsHnplu27G5sjtuOxjIDPm+7x+L3egszAwLycISVF+ZnpkGiO2tOK0x2AfvPiG7f++R/oMoYMLKt69G6Dc/wsaAH7iMIejQCTLmpEPCK2p5RkBw9KJQXj8W3aMhkxJti0d/+GXXvCtm0CMMYAmVKSFHlcpteyOGf1re1VO/fU1DceO2HMD84+NTPNJ6QEAINzR4in3l86/+M1Xs6HDSovy8v2WpZlGIri7TuElCSEELKsIH9wSVFpbqZlGElstJ1cXVs34ZqfCYaio/PxX95w9RknOkL0bj+TAsYRQERauDv7aAeYJCBL9tGRIiQ6dzrdu+y2bXZwn4y1KrtLOBFQEpAZpst0+ZjpB8PP3dnck2t4i420EuUqahf+iDCemLf49Q+XbttXA+EgIIFlgWmiy8pN948qK505auiggrz9rW317e2XnDDzmOGDAWB7feND897zmtaQwrzWzu7V23dvqamtb+sM2jESAjh3u1yZ/rQBebkjSguHFRdUFOSX5ucMLSlMc7kSeSMCgFk337FiUzUATRw5bMUDd7DeOwoTkEJmKBnu2vumN2+q5S8/aAYebQAnFjIBxNqrw/UfhBs/djp3cBk0uMtyBRh3oeED5iJSSkSEExYiKEVEOkESMSDizGCmh5ke053hCZQrz0DyjwiZFTs7rI93NHywYfMnW7d2tTQBY2C5QBE4gnndc6aMP2fGZJ/bPXX4YMtlvl/1aaire3nVltdXbQy2tOo2p2AajCdqb4lISHBsEBIMIz8zMGFg2exZMy45YVqay5KKLNP44cNPPfbiG1ZWQEaiKx69e/LQQUdo3zi0ABBpXNm5/bn04Vd4ciaQkoDsaORgRASQdofduES0fMztNsubxwODyTswwnODyhchV8xRQjHTMCyTe02WZoKXO0BhsFsgUkfdteHW6nDHrlioUYkgkuLcZNw0XQFvZqWnYDqlT9zdnbl4a+O81euXbNjQ2dICBgfLgmgMGV50/LQb557jdlsPvvr28+9/ZIci4PeZBtcBT0VKHizoRAByuV2DCgoy0ryWwQ0l0/1pZ8ycesUJ0wDgT6+/c/19j7mzM6KtbXdce+WtF3/jEHT1njVmAICKtbVtfijasjl38p2urJFfMrpfKsDK6bY7Nsj2LTEMdBiDG+3cfV2itqW9rr29vqWpI9QdisWEVBHHDsWiYUfairhheX3esrzc4QWFg3OyRxQVDMlLK/EJNzVAV5V94JOu5q2RYJOUQr81w7DSMsoyiidD5rSaaMmi6rZXP163ZP3qYFsLEIHtBIqKPC6r8UAzeN2GYRCQjNkQtYEUuFwun8fnsnxuN+Ms5ohgNBYMRyBiA1BWZmBwWdGIkqI50yd3hyOX/+5h023FOjrOPGnWW7/5qZAy0V1HJbWPjLV27Xqpa9vfXTljc4/5A7fSSQnALzvC9SUBTMp2QrURgTXh9NYwRsNdIMIBr5nu8wS8noDb7bYsgzPGmFQUsZ1gNNYSDO5r7djW2Pz7dz5s3LMfvG4ANL3e8syMMaVl04cOPm5o2chc8Di7ZMOStv3LIl37AYBxk0gwgrRASXrJFMiZvjtcsnBz87yVG1ZVb21uaADbhjQvWC6QEmwnrzDvhDEjZ44cMqairDQv2+/xeFwWY2g7IhSLtXUF9zW17Kw7sGlP7Zqde7burol1BcGRkOYFR4weVrnkoTsDHhcRMcaTVkWsozq4d173nn+TCGWN/XH6kP8BgC+fd79sDkZEASAc4TbZ/ypEunN/w7E/uq1ZCCPTH9MCMBoD4YDHM6So9NSxo86aOHp6eZpf7lR1i9v3L40GGwA5oiGVjUjeQHFG4TEsd3q9U7xun71k897lm6s37dqZ5ff87KI5c487Jic9/T+8k2AkWrV775KNW978eE1XOPLWPb8qz8tRiYdxgvuiTSvC9YsjjSvICXtLzswad7OZVkak/ovxyy/TyCIEAGQq3l+9xz6e5N/xjBFBIisolXKZ5qot20674c7OqO32uSVjlO4Hj1s4DsRi4NhgmQOKS2dPnHj2hJHTik2/vdnZv7C9fk0s2sKYQcBJ2YyhNy3bnz3cyB4vXJX7goFAbmV2IABwcE8vUk//Le4T6dEgAMj5ISHIGIELwYm0yOCuWFtVtHmt3VIlQrXA3d6i49OHXeXOmwoA/xWx3H8jWb2SDims2Lpjzs2/ae3sdns9tmNTeoAy0hmLJ/GlbUMsBqZRUVp25rjxcyeNnFbMzchGe/+izsaNsXArIiEzSEmSDmOGJy2HXHnCKnRlDjW8pdyTz93ZzEpH7kFuYS/xLKVERDlBEW0VkSaI1svQ3kj7bgrvV9Fm5XQp5RjuPE/hcd4B3/DkTwddpQX0XxHLXzGAdZTfNIx12/ec//O799YdsPxp0rbJ66HsDLJMUIoBMsYISNo2RCLgssYNGnLeMcfMGTd0TI5ikWp1YGlX0/pw1z5hhw82iwcgJAQGzEDuYoYXuIdbAeQWGj7t6CBI5YSlHSEnSDIMMkoyqmRMKQdIIRqGK8NMH+IqmOEtPtX0D9SrQbclTsWi/9cY729u/fbtDyxZuc7MCKAiCaCyAuRPA2QgFSAxRAYoiciOgXCY1zehvPykMaNPHT1sXKEvizdB15Zo84ZQS3U01CDtIIBCZPHBOfH6V0rmJSne/AGBAOOyHAE5Gh7mzjMCla6sca68SVb6MG1hkZI68ZlKNvzfkA4QOlL++q/P3/vcvwHRcrmkY5PHTTmZ5HbHu9gBASBniIxJqSgWA+GAaRTm5U8bPOTkUSOmVpYOyfX6zBBE6yC0T3XvjXTVxUKN0u4iGZYyRjIGSjLGCUzL4ISmYm7myuDufMNfZqQN4P5K7ivlhvdg4oEkAPYraL96AOsYIQNEhu+t3njdH/6ybfselu7ngIqI0rwqIwCWGYeZxVsiMmSIqICUNsqUAre7LDd3ZHHpmAHlo0qLKwpyigPeDDf3u4BxAHCAIiBtQAZotbS0McObEchCw4OHpQ50T6d+ietXFWD9ZqWUpmF0hSJ3PvnCQy/OE7Zt+P2opEQEv0/5feByJSt1kh6KbuaAev6ZEODYIBUggGW6PJ5Mf1qOx5urMN00LdMkwObWtu7u0HFTJ90494yiTB+Q6tG1HxN1uP2dvqrjZZN1T59s2X7nky+8tWwNMGZ6PbqwCtK8Kt1PuiJHqYNJWIyzHEOGusEwgAIiW0B3EDq6IBIFBIjGIBTOHzLwtqsuvursU0zD7Fd1dF8LgCGx51/Xb7y+ZNVvn3557aZtYBiWx4VSKQTpcSu/Dzxu3S78YC9JgniHJQCIORgMYyjCpOQGizkOhCOlxYXXzj3rR3NneyzzyExwCuAvVysrBYCcM6nUS4uW3//PN9Zu3gaIhs/DACQRWSb5vOTzgGnoAAYggFQYjUEwjJEYkgLGZMyGSDSvIPeHF8z+/vln6PJmIeTnlnykAP6SJDZnDBGlUvOXrX74pfmL1m4CR0Ca18W5UlIhkstFaV5giKEoRKIoJEOUoFQ4Ao4YWFF+1dmnXDHn5IKsDABwhOQMj4Jx70cJwBCvnozDDABLNmx94s33Xlv6SbC9E1yWabmQSA93ZoDA0HEcCIfBNGdNGHXFWSefd8I0v9ejuZYdFdAebQD35GaGqEsbd9cd+Nei5f9atGzjpzvBEeDxAGMQiYKi/OK8s6dPuvSME44dN0Kf6AiRXB9HDR2FACdhBohPDxdSfbS26sX3lixYUxWM2rPGDL/g+GlnTp+QkxHQWlwpOpq49msBcDIwopQyDa79pM5gOBSNFeVkxsOfQsIR1c4pgL+q6hkoURMvpSLgRynLfh0B7uk6Q3/avPslkAFfJ/paQfvFAiyV0gGgwzScLtIAgF7tVa0yAYAdMVsd9Bb+I7pw6N5YPS+VuAjyvneBCaWAiCFj7LBWXKR6hK70PxgeMeNMKdXb00F8IIBMPqB+D4DY61Drz/5tvxbRyTd+2E6NnkgcuYnjP//t4YD1qFrt8bHet4noXdtHfuIz9vUeVvOc/Ap5xIC7wx4Be4wOP+z+dX9G+Ox77YccrCc0Prd4+d69+4YPG3T+9En62fRrrWlsfn7RMmDsspOPLcnJSj62dlQ27K5ZsHIdAJw1beKoAaX6YPJdLN64deWmau6yMNHb3zJ4RUHeMcMG52UE9Ox1zvlHmz5dtmFLWiDtB2eexDk7bGHo23jyvY8a6g5MHTfi5PGjNUga3YjtLFq/efWOPTVNbaRUeW7G1OGDT54w2jIMjbG+kwWrN67d9OmA8uJLTpqZ3E5IBIxhY3vn3xcuBaW+ecL0kuzMB+ctdCLRvOyMK089rudqUIo4Z698vHbn3n3M4/7+6cf7PW7V1xiJ/gUwESD+6c33Vr/7wckXnHn+9EmKiCMqIgawva7hlw8+DpxPHzW0JCdL/wog3qby+r88t2TJclD00dZZ7/z2lmRfMR2iemPVuj89/hz4fdDZHe8CDQA+b15O1m3fuegHZ50ccxzO+esr1z74+PPAWWcodOu3znOENBLxZF3e9eLST6763cPQ3XXlZXNPHj9aKUWIBudvrdn4k788V71rLwRD8XntJCDgHzts0B+uufTksSOFlHpD8nOLl//zxTfB6+qKRn4w+xS9JUlvSKlrbbvl0achFhtUWjQgL6e1q/ueR/4OHjdDvPyUWY6QJmdCKYPzxVWfzr3zAWhuvubqb/vcrs/bltjPdHBmmtfITE/3eg47bhmGkZ4OBjN7CEPNPUs3b1u6fhPLyiCARWurNuyuGVdR3vOx071ew5+WV1LwrUsv4NxAxNbOrnfWVu3bV//D+x4tz8uePWU8APjdLiOQZgTS7nr2ldmTx00cXHGQ+ThrbO+84c/PWoE0ZXK/x6WZyWUZzy5edtndj0A05s3JPOfMEycPrmCIa7bteH3luo2f7jr9F3e/eMt1F8ycErMdAO73eoysdO7zXPfgE5WF+adNGOMIqbnT4NzKCKho1GOZAHD3ZRdU1+x/Y+HS6x95atqwymGlxXo1NLV3Xv7Hv0Co+9QzT/zzNZcppb6gXcVfFMCOEEIIKePjtol0aAmFVEIeXkmqB1nc/++3IRgcPmY4Kdq6aev9r7717E9+cJjSEtFojt/3+ysuTh6sa22befMdNTv3PPHOYg2wVCQcgUo5tnPlQ0988sCdjDGd9eOMfe+RvzfWN1iZ6cIRWiJaprGlZv+V9z8OQgwbMuCFX944rqIscflTq3bXXnTfo5/u2nv5A49PGjSwLC9He9JCSqkkIV50xx8/euCOsRXltuNwzojIdgQIkVA96rEfXLZic3XT/obL7nt02QN36sEUlz3w19qdu/NLCp+49krdVeYLsrK+sCAOASBYhmFw5rZM0+BuyzQ4S/d5D3YNTtopnG3aU7tg1XpieMelF9x+2Vxg/N9LV+6sO8AZV4neOUgKgKRS4WgsatvhmB2MRIuzs2aMGEqO3N/SGjcYEYDIZ5ne9MDGqurfvvi6wZkthMH5s4uWvfHOYpff63VZye4uiPjo/IVOMOhLT3v5th+PqyizHccR0hHSdsSYirKXb7nWnx4ItrQ99MY72ibgnIOQFXk5JYV5nW3t37j9/qaOTsMwIDlAKVFhYAtZlJ311M3XgMe9euPWG//yrGUa9740790PVxhpvmd+dm1pXo5Ukn1h/hv7wvAlMM29TS2vLv/kpSUrX16y8l8frXhl6ao3V63TYxV6SiQE+ONr79gtrRVDK886ZsLpk8YWVQ4IN7c+Nv99REg22tF/GQb3ul1uy/K6rDSPW0i5taaOGzwnENDX5IyDbQ8vKbzl/NkAdN8L/167Y7fbsvY0Nt/812dBiRu/cfqoshKIxRhn2kJeWb0THeeEcSNHlRU7QpqGYXBmcGYa3BZiVHnJyeNGoSOWb/k0voYIIBqrzM996Wc/cqcH9uytvfCuB4UQ8YETCEBxgA3OHCFmTxn/i0svAMDHFiy69s/P3Pva26DEzy85/7Txo3SG46vnBysicLk/2bL9giW3AilQFJ+BYlmYlUGOk/yYaRh7G5tf/mgFIPzwzJNdpukyze+eceLtj9Y8u2jpT+fOyc9M141RiAC40RaKPL1wGQIoJVs6u99YuW79tp0gxdxjpx5cXYx1RWM/u+jsBes2fbxs1fcefnLpH2678fHnm/fWTpgy7vZL50778W/inWoBQtFYezBEioYXF6ojOsYigFI0rLSICFo6uoLRWMDr0UPlWzu7p40Y8tgNV19x96Mfrd743YefePqm7x/p63DGhJS/vWzuks3bl62teuTN98COzZwx5fZvnfcFGVZfBsAMEGy7rKTs+FOO06WQBKB33b+/tirZlJUUIcCf5y8MNbfmlhedN+uYqOMAwaUnzHj4zXdb9tU98e7iX118npbSBACmua+5/fJb7gICcFlgGsCYy+DX/M9F3zllli2EZRhaBUgC0zD+et2Vk7ZuX1u984Sf37V2+x4rO/NvN3zPZZqOUskJiW7L8rrdAHigo4sxlIcPJUXGsLGzGwB8bpfbNEH30SEyTVMRXX7yrD0Nzb956oVn5i2cWDnwvOmT9QzUHvtydB9yfObm702/4bb2rq6svNxnb/4+Z0zKL7zU6wsDGBEi0cmDBz7z4+/3PL5ux+73VqwDI650TNNo6uh84p0Pmd/XGY7NuOkOXT/FGQtGbebz/fmtRdeec3qayx2/ppDZfu85J5zDOF+xbXf13loD4IVfXveNmcfIBDIIBIoMzmOOM6q85JeXzr31z8+s2r4HOrvu/NHlEwYNcITg8RZLBAAu0xhWWli9Zdui9Zs7Q+F0n9d2hK7UkVJZptEeDL3zyXrkbNSAUss0kmICERiiI8Sdl56/u6Hx+Xnv3fD48w1tnX6vtzsS7Rm4YAyFlBUFuVNGDp43f9HU6ZMG5OV8Cez7RRpZiIAgpJRKxWxHCBmzHSlVRzCst3thYh3888MVbU3NYHATsaW9s6W9s60r2NjazkmRZdXX1D23cKl+3YgIQhRlpj958zV/u+Hq+bfflOX3O9HYY28ttB1BB7eLxSN0jKFU6mcXnjVp/CjYt3/SuBG3XHCWkJLrnfw9ql6vPHUWGUZ9c/tVf/yrLYRlGpwxzphlGlKp7z70VP2BJnJbV591So9wVXzImQ6SPHnj1dMmjVWhyL2vvh21bUCUh4YIUcdBhdTDd+gLiGl8qQAzBM44133o+MEfg+kj8Vccc5zHF3zIpDpz/OidTz+09x9/qn324Zp//Gnvsw/vfOqBE8YM5wR/WbBY62Ad+0VAW4iY4wzIz/3r9VcS4sJlq3/65AsG59ocYwy5DgQTIIBlGE//+JoLzjrliRu/a3CuC5oZ55wxbZTFHOfMyeN+eMGZEAq/8sHHx918x/OLl1fX1lfX1j27aOlxP77zlUVLIRy+7oI5J44ZEUtYD5wznXzUM5pcpvnarTdWlBWraIwxlrz4oUFMZIicIYMvL1P5RYnoYCQmu4PBxOS3g/6xEjIUBsvUmD02b2H12ipI8/z0m+foaree9OPzZy9evmbz+i1PvfvhNbNPDkUisqu7Oxo1GGMMHSHOmzH5hgvPfvDpfz309IuDivJ/dPapABCxbRkKdYYjCsBgTBKNLCt++a5btE3HGAJCMByR3aFwLKZ5Syr1yA+/E/B6/vivN1euWLdy5Xrw+4AIOjqByMzJuvHKb9175cVSKe2yh6Ix2R1KPh1jTEiZn5nx2p0/mXXDrZ3tnWA7dm8TskKRiOwKhmz7K5xNivcUHVrJu7omDh6YjL/rP7MD/plTxoPBdV/l6n11MyeOHDl6+LGjhkmpkgPStfo6dfyoK847Y8f23Ztq9gPAsOKCGZPHVowYovUsZ0wqdd9V32rp6qqpa3hjxZo5UyeU5+UMKSqYOXVi+aDypByWSpGiZFYIAWcMq8gRzrCSomTmSin63eUXXXjsMc8vXPpx9faa5hZSVDqscvqIId8+9biJgyuUUgyRGAOAMRWlM6ZNGD2koqep7Ag5ZkDJS7feeNfTLynE3PRAz9yDngszefBAe9rECYMGfmm5y/9yNqmvj/V6nV4/3POCOu7/udfs6/Z6ZpNC0SgQ+BLt2/vKJh32FZ+bIPpP7u2rATAlekH1mvSFHsNK4sEB1nvuVktFzXrJgReHzVrQKSkEYIj0mV99yD3oEUqHpfCUUkSc8XgWS6meNZr/0dOpxNiY3r7+P7m3rwbA/9v0ouaSnql77aZq+zmecDzi1cQh/7xCnCRrarR0F3mdjcfEbADqsW70otEJouTUns8VBnrd6Ig3fZm9zv47btLBGUi9/BzmMUdtJ+Y4BueaUfQrY4xxzjpCISElY4woDkA4ZusoccS29emsh8l6JMwEYHBuC6EHABPFay3ag6GkravtXq0FtK1rcN4RDGmjjKinKo3bE8kjYdsWUtpCRGybIXLG2oMhOlTMfPbboK8iB3+uCNK1Owbn/1z+ybvrN+UF/F6XddOc03wu697X3v7puWcGo7F7X3s7ZtsOwfdOPX5oUd6DCz669rRjH1yweFNNnWXwcRUDrj/tuIjtfOO+R/7y3csG5GV3hSOPLFj0i/Pn9JigRoyxf3y44pOde9wmH1ZWdtUJ05Zv2/2Pj1Z4OaJp/eTsUwszAtc+8fycSWNPHTdq0ebq1lD4vEnjHljwQVtbW1Som889vTsYXLC26qZvnAlEv33t7Z+fc/rLq9ZX5OccUzmgOxL987uLN+2r55xPGzTwwulT/vzeh6FgUDLzhjkn5wfStADQi+Lz8+hfITepMxSO2U7iqQjh4Gx7UsQNnpXm0w+0r6XtgmmTTh876omFS+759zt3X/KN6n0NpsHvfu3tIQV5V50yqzsStQwjYjvV+xtMbtxyzun3v/luUVbmxTOnAMC8dVV+l/XGqrU3nH2aLcTu+iaKT3IASWQw9n7VlsVbP3348otdplHf3tnY2fXAgkX3fvPcyoLc+Wur7nx5/mNXXdzS3f3r514dM6DUEaqxo7ulK/jmJxtevvFqv8ftcVkrDzTWNjbphOPuhkYE3NfSmunzAIBp8J+ee+Yf3ny3KDP9W8dOXbSpevWumievudTjcrlMIwmrUKo9GCIiTG5gPTQx4/d43Lqd9VeiooMxtrm2bn9Ti2kYuoyNI1MUz2nbtp3uD5w2cZR+Srdpei2XafDvn37CNX97QUiZEfArooaWlrsu/kZ3NPrg6wsGFeWfP2OKzx3vOesyDMvgWjy+uWHrA1d+++fPvNTSFfS5XV63dVCVKgUAVbX1Z0+Z4Pe4iWhAbvbH23YOzMmsLMgFgLMmjnnuwxWOkEPLSq46adZtL75+/JiRnBsFmek/mX3i71+ez13Gj8461eNy+dPStFj2p/mQodswLM4BQBfLeV0uyzQB4MRRwzpC4btefsvjsa4+5biy7ExdshJxxJItO0hJhkik4gMItOGoSBJNGFJRmZ/7RexCNr4I4UxEM4YPhuGDP9fMBoBwLFbb1tbY0fXEoqVDCnINzjtDYYY4bkDZbS+8fuPZpwwpLV68Zds3Z00LOY6WvRFHhGIOADy39BPHtl9buU4o9cwHH9909ilNwVBbMKyUSnO7TIMT0cmjh/325TfHFBemedxbausnDyr/w2tvL6qqnlg54J/LV5fk51imUdPa8fOzB/s97jn3PHLHt86zhRhYkH/GpHGPvfvBkx+uvOn0WZv2NzS0d3aEwk1dIYbYFYsd6OruCIWFlDkBf8Rxoo4AgAMdnSNLis6aOPb2l996cdnqn517mvae/W7X+dMnfi5jfBGmNb/tttu+IDdJaZuyVwJCRF2lFoxFP9xUvalmX1aa74enH6+b6o8sK5o2bNCmvbVvrlzTGYkdN2rYkML89khkXFkxQ+yMRIsy00tzslbsqvnVuacfN3LIOVPGb9rfMK68ZEtdw8ptu1ZUb89O95dkZ0qlijIzsnze5z74ePm2PW7LnDqkYtyAspeWr15WvcO0zJ+fc5rJeTBml2VnDi7Mz/R5CtL9lQW5f31v6fsbNkds+7JZU4uyMr0u1z8+WP7Jzr1Xn3RsaXZmWzC0bPO29btq9re1Txo0oCscyc9IL8vJ6o7Gnvlg+ftrq9xu99UnzfS5rKTZ/1lv49Ds09HmJh32YHohH7mck8eTpyQ/I5XiiHDEWQkfinp6sclKzSNZR28y7tVpZn3EZ3r+t9d7/q+7Sf3AD068BkqEgZIvVLut2hVN+q/QYweKItKxCh3f0BHHxMC5gy9b5+cxEWnSvMQY06VueMQ3ahdZfzKZL0pGZvSdJIOyPZdd3OBgTCpi2C82Uny99iZ9DYmlXkEK4BSlAE5RCuAUpQBOUQrgFKUATlEK4BTAKUoBnKIUwClKAZyiFMApSgGcohTAKYBTlAI4RSmAU5QCOEUpgFOUAjhFKYBTlAI4BXCKUgCnKAVwilIApygFcIpSAKcoBXAK4BSlAE5RCuAUpQBO0ZdA/wd8YoBHSrWZcAAAAABJRU5ErkJggg=="><span>Harmony Digital Consults<br><span class="tagline">Better technology. Clearer futures.</span></span></a>
+    <div class="row"><button class="btn sm onsea" id="leadsBtn" data-act="leads" hidden>Leads</button></div>
+  </div>
+  <div class="toprow">
+    <div>
+      <h1>Build a CV that gets you the interview</h1>
+      <p>The free CV Builder from Harmony Digital Consults. Write it, polish it with AI, match it to the job advert, then download it for Word or PDF.</p>
+    </div>
+    <button class="btn primary" data-act="export"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Download my CV</button>
+  </div>
+</header>
+
+<nav class="mswitch" aria-label="View">
+  <button class="btn" data-act="view" data-v="edit" aria-pressed="true">Edit</button>
+  <button class="btn" data-act="view" data-v="preview" aria-pressed="false">Preview</button>
+</nav>
+
+<main class="work" id="work">
+  <div class="editor">
+    <div class="notice" id="sampleNote"><span>A sample CV is loaded so you can see how it works. Edit any field, or start from a blank page.</span><button class="btn sm" data-act="blank">Start blank</button></div>
+
+    <details class="card" open><summary>Personal details</summary><div class="body g2">
+      <label>Full name<input data-f="p.name" autocomplete="name"></label>
+      <label>Job title you're targeting<input data-f="p.role" placeholder="e.g. Accountant"></label>
+      <label>Email<input data-f="p.email" type="email" autocomplete="email"></label>
+      <label>Phone<input data-f="p.phone" type="tel" autocomplete="tel"></label>
+      <label>City, State<input data-f="p.loc" placeholder="e.g. Awka, Anambra"></label>
+      <label>LinkedIn or portfolio<input data-f="p.link" placeholder="linkedin.com/in/yourname"></label>
+      <p class="hint full">Leave out your date of birth, marital status, state of origin and religion. Employers don't need them and they can lead to bias.</p>
+    </div></details>
+
+    <details class="card" open><summary>Professional summary</summary><div class="body">
+      <textarea data-f="summary" rows="5" placeholder="Three or four sentences on who you are, what you're good at and what you want next."></textarea>
+      <div class="row"><button class="btn ai sm" data-act="gen-summary"><i data-ico="spark"></i>Write it for me</button><span class="err" id="sumErr"></span></div>
+    </div></details>
+
+    <details class="card" open><summary>Work experience</summary><div class="body">
+      <div id="expList" class="body" style="padding:0"></div>
+      <div class="row"><button class="btn sm" data-act="add-exp">+ Add a job</button></div>
+      <p class="hint">Include internships, NYSC primary place of assignment, volunteering and freelance work. Most recent first.</p>
+    </div></details>
+
+    <details class="card" open><summary>Education</summary><div class="body">
+      <div id="eduList" class="body" style="padding:0"></div>
+      <div class="row"><button class="btn sm" data-act="add-edu">+ Add education</button></div>
+    </div></details>
+
+    <details class="card" open><summary>Skills</summary><div class="body">
+      <label>Skills, separated by commas<textarea data-f="skills" rows="3"></textarea></label>
+      <div class="row"><button class="btn ai sm" data-act="suggest-skills"><i data-ico="spark"></i>Suggest skills for my role</button><span class="err" id="skErr"></span></div>
+      <div class="chips" id="skillSugg"></div>
+    </div></details>
+
+    <details class="card"><summary>Certifications, languages and more</summary><div class="body g2">
+      <label class="full">Certifications (one per line)<textarea data-f="certs" rows="3" placeholder="ICAN Professional Examination, 2023"></textarea></label>
+      <label>Languages<input data-f="langs" placeholder="English (fluent), Igbo (native)"></label>
+      <label>NYSC status<input data-f="nysc" placeholder="Completed, 2022 — Lagos State"></label>
+      <label class="full">Interests (CV only)<input data-f="interests"></label>
+      <label class="full">Referees (CV only)<textarea data-f="refs" rows="2"></textarea></label>
+    </div></details>
+
+    <details class="card" open id="matchCard"><summary>Match my CV to a job</summary><div class="body">
+      <label>Paste the job advert (optional)<textarea data-f="jd" rows="6" maxlength="8000" placeholder="Paste the full job description here. Leave it empty for a general CV review."></textarea></label>
+      <div class="row"><button class="btn ai sm" data-act="match"><i data-ico="spark"></i>Check my CV</button><span class="err" id="mErr"></span></div>
+      <div id="matchOut"></div>
+    </div></details>
+
+    <p class="hint">Your CV is saved only in this browser. AI buttons send that section's text to our AI provider to write suggestions; nothing is stored there. Don't type ID numbers, BVN or bank details into your CV.</p>
+  </div>
+
+  <aside class="desk" id="desk" aria-label="Live preview">
+    <div class="deskbar">
+      <div class="seg" role="group" aria-label="Layout">
+        <button data-act="tpl" data-v="modern">Modern</button><button data-act="tpl" data-v="classic">Classic</button><button data-act="tpl" data-v="ats">ATS plain</button>
+      </div>
+      <div class="seg" role="group" aria-label="Document type">
+        <button data-act="doc" data-v="cv">CV</button><button data-act="doc" data-v="resume">Resume</button>
+      </div>
+      <div class="sw" id="swatches" role="group" aria-label="Colour"></div>
+    </div>
+    <p class="pageinfo" id="pageinfo"></p>
+    <div class="wrap" id="wrap"><div class="paper" id="paper"></div></div>
+  </aside>
+</main>
+
+<section class="lower">
+  <div class="in">
+    <div>
+      <h2>Want a careers expert to finish it for you?</h2>
+      <p>Harmony Digital Consults helps job seekers, graduates and professionals across Nigeria with CV rewrites, cover letters, LinkedIn profiles and interview preparation. Send us your CV and the job you're going for.</p>
+      <p class="row"><a class="btn teal" href="https://harmonydigitalconsults.com.ng/career-guidance.html" target="_blank" rel="noopener">See our career guidance</a><a class="btn" href="https://harmonydigitalconsults.com.ng/contact.html" target="_blank" rel="noopener">Contact us</a></p>
+      <p class="hint">Or email info@harmonydigitalconsults.com.ng</p>
+    </div>
+    <div>
+      <h2 style="font-size:20px">CV or resume?</h2>
+      <p class="hint" style="font-size:15px">In Nigeria, "CV" usually means a fuller document of up to two pages with referees. A resume is one tight page for private-sector and international roles. Switch between them above; the content stays the same.</p>
+    </div>
+  </div>
+</section>
+<footer><span>© Harmony Digital Consults Ltd · No. 13 Stadium Rd, Ekwulobia, Anambra State · <b style="color:var(--teal)">Better technology. Clearer futures.</b></span><button class="btn sm ghost" data-act="privacy">Privacy notice</button></footer>
+
+<dialog id="leadDlg"><form class="dlg" id="leadForm" novalidate>
+  <h2>Where should we send your CV?</h2>
+  <p class="hint" style="font-size:15px">Enter your details to unlock free downloads. We'll also share how we can help with your job search.</p>
+  <div class="g2">
+    <label>Full name<input id="lName" required autocomplete="name"></label>
+    <label>Email<input id="lEmail" type="email" required autocomplete="email"></label>
+    <label>Phone or WhatsApp (optional)<input id="lPhone" type="tel" autocomplete="tel"></label>
+    <label>You are<select id="lStatus"><option>Job seeker</option><option>Student or recent graduate</option><option>NYSC corps member</option><option>Employed, looking to move</option><option>Changing career</option></select></label>
+  </div>
+  <label class="check"><input type="checkbox" id="lConsent" required><span>I agree that Harmony Digital Consults Ltd may use these details to give me my download and contact me about career services, as set out in the privacy notice below.</span></label>
+  <label class="check"><input type="checkbox" id="lMkt"><span>Also send me occasional job-search tips and offers. I can unsubscribe at any time. (Optional)</span></label>
+  <p class="err" id="lErr" role="alert"></p>
+  <div class="row"><button class="btn primary" type="submit" id="lSubmit">Continue to download</button><button class="btn ghost" type="button" data-act="close">Cancel</button></div>
+  <details><summary>Privacy notice</summary><div id="privText"></div></details>
+</form></dialog>
+
+<dialog id="expDlg"><div class="dlg">
+  <h2>Download your CV</h2>
+  <div class="opts">
+    <button class="opt" data-act="dl-docx"><i data-ico="doc"></i><b>Word document (.docx)</b><span>Clean single-column layout that applicant-tracking systems read best. Edit it in Word or Google Docs.</span></button>
+    <button class="opt" data-act="dl-html"><i data-ico="doc"></i><b>Print-ready page for PDF (.html)</b><span>Your chosen design. Open it, press Ctrl+P (or Share → Print on a phone) and choose Save as PDF.</span></button>
+    <button class="opt" data-act="dl-txt"><i data-ico="doc"></i><b>Plain text (.txt)</b><span>For pasting into online application forms.</span></button>
+    <button class="opt" data-act="copy-text"><i data-ico="doc"></i><b>Copy as text</b><span>Copies your CV to the clipboard.</span></button>
+  </div>
+  <p class="err" id="dErr" role="alert"></p>
+  <div class="row"><button class="btn ghost" data-act="close">Close</button></div>
+</div></dialog>
+
+<dialog id="privDlg"><div class="dlg"><h2>Privacy notice</h2><div id="privText2"></div><div class="row"><button class="btn ghost" data-act="close">Close</button></div></div></dialog>
+
+<dialog id="leadsDlg"><div class="dlg"><h2>Leads</h2><p class="hint" id="leadsInfo"></p><div class="scroll" id="leadsTable"></div><div class="row"><button class="btn sm" data-act="copy-csv">Copy as CSV</button><button class="btn ghost" data-act="close">Close</button></div></div></dialog>
+
+<div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo" hidden>Undo</button></div>
+
+<template id="privTpl">
+  <p><b>Who we are.</b> Harmony Digital Consults Ltd, No. 13 Stadium Rd, Ekwulobia, Anambra State, Nigeria, is the data controller for details you give us here. Contact: info@harmonydigitalconsults.com.ng.</p>
+  <p><b>What we collect and why.</b> When you download, we collect your name, email, optional phone number, career stage, target job title and your consent choices, so we can give you the download and follow up about our career services. If you tick the optional box, we also send job-search tips and offers.</p>
+  <p><b>Your CV content</b> stays in your own browser. We don't receive or store it. When you press an AI button, only the text needed for that task is sent to our AI service provider (Anthropic, PBC, in the United States) to generate a suggestion, under contractual safeguards; it isn't used to identify you.</p>
+  <p><b>Legal basis.</b> Your consent, under the Nigeria Data Protection Act 2023. You can withdraw it at any time; this does not affect anything done before you withdrew.</p>
+  <p><b>How long we keep it.</b> Up to 24 months after your last contact with us, or until you ask us to delete it.</p>
+  <p><b>Your rights.</b> You can ask to see, correct, delete or move your data, object to marketing, or withdraw consent by emailing info@harmonydigitalconsults.com.ng. You can also complain to the Nigeria Data Protection Commission (ndpc.gov.ng).</p>
+  <p><b>We never sell your data.</b> Read our full privacy policy at harmonydigitalconsults.com.ng/privacy-policy.html.</p>
+</template>
+
+<script>
+{
+const spark='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z" fill="currentColor"/><circle cx="19" cy="19" r="2" fill="currentColor"/></svg>';
+const docIcon='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="none" stroke="#0a8f8f" stroke-width="1.8"/><path d="M14 2v5h5M9 13h7M9 17h7" stroke="#0a8f8f" stroke-width="1.8" fill="none"/></svg>';
+document.querySelectorAll('[data-ico]').forEach(el=>{el.outerHTML=el.dataset.ico==='spark'?spark:docIcon});
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* On the company website the page uses these endpoints (Cloudflare Pages Functions). */
+const CONFIG={aiEndpoint:'/api/ai',leadEndpoint:'/api/lead'};
+const isClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
+const cap=n=>isClaude()?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);
+const KEY='hdc_cv_v1',LKEY='hdc_lead_v1',CONSENT_VERSION='2026-11-30';
+const ACCENTS=['#01696F','#003e51','#7a1f3d','#2b2f36','#1d4ed8'];
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const newExp=()=>({id:uid(),title:'',org:'',loc:'',start:'',end:'',bullets:''});
+const newEdu=()=>({id:uid(),qual:'',inst:'',year:'',note:''});
+const SAMPLE=()=>({sample:true,doc:'cv',tpl:'modern',accent:'#01696F',
+ p:{name:'Adaeze Okonkwo',role:'Operations Analyst',email:'adaeze.okonkwo@email.com',phone:'0803 000 0000',loc:'Lagos, Nigeria',link:'linkedin.com/in/adaezeokonkwo'},
+ summary:'Operations analyst with four years of experience improving processes in fast-moving consumer goods and logistics. Builds Excel and Power BI reports that managers use to make daily decisions, and works closely with warehouse and sales teams to fix bottlenecks. Looking to grow into a supply chain planning role.',
+ exp:[{id:uid(),title:'Operations Analyst',org:'Northbridge Logistics Ltd',loc:'Lagos',start:'Mar 2023',end:'Present',bullets:'Built a weekly delivery performance dashboard in Power BI for 6 regional managers\nCut order processing time by 18% by redesigning the dispatch checklist with the warehouse team\nTrain new staff on the inventory system and reporting process'},
+  {id:uid(),title:'Graduate Trainee, Supply Chain',org:'Kola Foods Plc',loc:'Ikeja',start:'Jan 2021',end:'Feb 2023',bullets:'Tracked stock levels across 3 depots and flagged shortages before they affected sales\nPrepared monthly reports on supplier delivery times for the procurement manager'}],
+ edu:[{id:uid(),qual:'B.Sc. Industrial Mathematics',inst:'Nnamdi Azikiwe University, Awka',year:'2019',note:'Second Class Upper'}],
+ skills:'Microsoft Excel (advanced), Power BI, Inventory management, Process improvement, Data analysis, SAP (basic), Report writing, Stakeholder communication',
+ certs:'Google Data Analytics Certificate, 2022\nSix Sigma Yellow Belt, 2023',langs:'English (fluent), Igbo (native), Yoruba (conversational)',nysc:'Completed, 2020 — Ogun State',interests:'Volunteering with a youth coding club, chess',refs:'Available on request',jd:''});
+const BLANK=()=>({sample:false,doc:S.doc,tpl:S.tpl,accent:S.accent,p:{name:'',role:'',email:'',phone:'',loc:'',link:''},summary:'',exp:[newExp()],edu:[newEdu()],skills:'',certs:'',langs:'',nysc:'',interests:'',refs:'Available on request',jd:''});
+let S=store.get(KEY)||SAMPLE();
+if(!ACCENTS.includes(S.accent))S.accent=ACCENTS[0];
+if(!['modern','classic','ats'].includes(S.tpl))S.tpl='modern';
+if(!['cv','resume'].includes(S.doc))S.doc='cv';
+
+const getF=path=>path.split('.').reduce((o,k)=>o?.[k],S)??'';
+const setF=(path,v)=>{const ks=path.split('.');let o=S;while(ks.length>1)o=o[ks.shift()];o[ks[0]]=v};
+const lines=s=>String(s||'').split('\n').map(x=>x.replace(/^\s*[-•*]\s*/,'').trim()).filter(Boolean);
+const list=s=>String(s||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+const dates=x=>[x.start,x.end].filter(Boolean).join(' – ');
+const isCV=()=>S.doc==='cv';
+
+/* ---------- editor ---------- */
+function fillFields(){$$('[data-f]').forEach(el=>{el.value=getF(el.dataset.f)});$('#sampleNote').hidden=!S.sample}
+function renderLists(){
+ $('#expList').innerHTML=S.exp.map((x,i)=>`<div class="entry" data-list="exp" data-i="${i}">
+  <h3><span>${esc(x.title||'New job')}</span></h3>
+  <div class="g2"><label>Job title<input data-k="title" value="${esc(x.title)}"></label><label>Employer<input data-k="org" value="${esc(x.org)}"></label>
+  <label>Location<input data-k="loc" value="${esc(x.loc)}"></label><div class="g2"><label>Start<input data-k="start" value="${esc(x.start)}" placeholder="Jan 2022"></label><label>End<input data-k="end" value="${esc(x.end)}" placeholder="Present"></label></div>
+  <label class="full">What you achieved (one per line)<textarea data-k="bullets" rows="4" placeholder="Start each line with a verb: Led, Built, Reduced, Trained…">${esc(x.bullets)}</textarea></label></div>
+  <div class="row"><button class="btn ai sm" data-act="polish" data-i="${i}">${spark}Polish with AI</button>${i?`<button class="btn ghost sm" data-act="up" data-l="exp" data-i="${i}">Move up</button>`:''}<button class="btn ghost sm" data-act="del" data-l="exp" data-i="${i}">Remove</button><span class="err" id="pErr${i}"></span></div></div>`).join('');
+ $('#eduList').innerHTML=S.edu.map((x,i)=>`<div class="entry" data-list="edu" data-i="${i}"><div class="g2">
+  <label>Qualification<input data-k="qual" value="${esc(x.qual)}" placeholder="B.Sc. Accounting"></label><label>School<input data-k="inst" value="${esc(x.inst)}"></label>
+  <label>Year<input data-k="year" value="${esc(x.year)}"></label><label>Grade or note<input data-k="note" value="${esc(x.note)}" placeholder="Second Class Upper"></label></div>
+  <div class="row">${i?`<button class="btn ghost sm" data-act="up" data-l="edu" data-i="${i}">Move up</button>`:''}<button class="btn ghost sm" data-act="del" data-l="edu" data-i="${i}">Remove</button></div></div>`).join('');
+}
+
+/* ---------- CV rendering ---------- */
+function cvHTML(tpl){
+ const p=S.p,e=esc,cv=isCV();
+ const sec=(t,b)=>b?`<section><h2>${t}</h2>${b}</section>`:'';
+ const ul=a=>a.length?`<ul>${a.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'';
+ const contact=[p.email,p.phone,p.loc,p.link].filter(Boolean);
+ const summary=S.summary.trim()?`<p>${e(S.summary.trim())}</p>`:'';
+ const exp=S.exp.filter(x=>x.title||x.org).map(x=>`<div class="item"><div class="it"><strong>${e(x.title)}</strong><span class="date">${e(dates(x))}</span></div><div class="sub">${e([x.org,x.loc].filter(Boolean).join(', '))}</div>${ul(lines(x.bullets))}</div>`).join('');
+ const edu=S.edu.filter(x=>x.qual||x.inst).map(x=>`<div class="item"><div class="it"><strong>${e(x.qual)}</strong><span class="date">${e(x.year)}</span></div><div class="sub">${e([x.inst,x.note].filter(Boolean).join(' · '))}</div></div>`).join('');
+ const sk=list(S.skills),certs=ul(lines(S.certs));
+ const langs=S.langs.trim()?`<p>${e(S.langs)}</p>`:'',nysc=S.nysc.trim()?`<p>${e(S.nysc)}</p>`:'';
+ const ints=cv&&S.interests.trim()?`<p>${e(S.interests)}</p>`:'',refs=cv&&S.refs.trim()?`<p>${e(S.refs).replace(/\n/g,'<br>')}</p>`:'';
+ const name=e(p.name)||'<span class="empty">Your name</span>';
+ const sumT=cv?'Profile':'Summary';
+ if(tpl==='modern') return `<div class="cv t-modern" style="--a:${S.accent}"><aside><h1>${name}</h1>${p.role?`<div class="role">${e(p.role)}</div>`:''}
+  ${sec('Contact',contact.length?`<div class="lines">${contact.map(c=>`<p>${e(c)}</p>`).join('')}</div>`:'')}
+  ${sec('Skills',sk.length?`<ul class="tags">${sk.map(s=>`<li>${e(s)}</li>`).join('')}</ul>`:'')}
+  ${sec('Languages',langs)}${sec('Certifications',certs)}${sec('NYSC',nysc)}</aside>
+  <main>${sec(sumT,summary)}${sec('Experience',exp)}${sec('Education',edu)}${sec('Interests',ints)}${sec('Referees',refs)}</main></div>`;
+ return `<div class="cv t-${tpl}" style="--a:${S.accent}"><header><h1>${name}</h1>${p.role?`<div class="role">${e(p.role)}</div>`:''}${contact.length?`<div class="contact">${contact.map(c=>`<span>${e(c)}</span>`).join('')}</div>`:''}</header>
+  ${sec(sumT,summary)}${sec('Experience',exp)}${sec('Education',edu)}${sec('Skills',sk.length?`<p>${sk.map(e).join(' · ')}</p>`:'')}${sec('Certifications',certs)}${sec('Languages',langs)}${sec('NYSC',nysc)}${sec('Interests',ints)}${sec('Referees',refs)}</div>`;
+}
+function cvText(){
+ const p=S.p,out=[],cv=isCV();
+ out.push(p.name||'Your name');if(p.role)out.push(p.role);
+ const c=[p.email,p.phone,p.loc,p.link].filter(Boolean).join(' | ');if(c)out.push(c);
+ const H=t=>out.push('',t.toUpperCase());
+ if(S.summary.trim()){H(cv?'Profile':'Summary');out.push(S.summary.trim())}
+ const ex=S.exp.filter(x=>x.title||x.org);if(ex.length){H('Experience');ex.forEach(x=>{out.push(`${x.title}${x.org?' — '+x.org:''}${x.loc?', '+x.loc:''}${dates(x)?' ('+dates(x)+')':''}`);lines(x.bullets).forEach(b=>out.push('- '+b))})}
+ const ed=S.edu.filter(x=>x.qual||x.inst);if(ed.length){H('Education');ed.forEach(x=>out.push([x.qual,x.inst,x.year,x.note].filter(Boolean).join(', ')))}
+ if(list(S.skills).length){H('Skills');out.push(list(S.skills).join(', '))}
+ if(lines(S.certs).length){H('Certifications');lines(S.certs).forEach(b=>out.push('- '+b))}
+ if(S.langs.trim()){H('Languages');out.push(S.langs.trim())}
+ if(S.nysc.trim()){H('NYSC');out.push(S.nysc.trim())}
+ if(cv&&S.interests.trim()){H('Interests');out.push(S.interests.trim())}
+ if(cv&&S.refs.trim()){H('Referees');out.push(S.refs.trim())}
+ return out.join('\n');
+}
+
+let rq=0;
+function renderPreview(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{
+ $('#paper').innerHTML=cvHTML(S.tpl);
+ $$('[data-act=tpl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.tpl));
+ $$('[data-act=doc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.doc));
+ $$('#swatches button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.accent));
+ fit();})}
+function fit(){
+ const paper=$('#paper'),cv=paper.firstElementChild;if(!cv)return;
+ const avail=$('#desk').clientWidth-parseFloat(getComputedStyle($('#desk')).paddingLeft)*2;
+ const k=Math.min(1,Math.max(.3,avail/794));
+ paper.style.transform=`scale(${k})`;
+ $('#wrap').style.width=794*k+'px';$('#wrap').style.height=cv.offsetHeight*k+'px';
+ const pages=Math.max(1,Math.ceil((cv.offsetHeight-4)/1123));
+ const tip=isCV()?(pages>2?' · Try to keep a CV to two pages':''):(pages>1?' · Recruiters prefer a one-page resume':'');
+ $('#pageinfo').textContent=`${pages} page${pages>1?'s':''} · A4${tip}`;
+}
+const deskRO=new ResizeObserver(()=>fit());deskRO.observe($('#desk'));
+
+let saveT=0;
+function changed(){clearTimeout(saveT);saveT=setTimeout(()=>store.set(KEY,S),400);renderPreview()}
+
+$('#swatches').innerHTML=ACCENTS.map(a=>`<button data-act="accent" data-v="${a}" style="background:${a}" aria-label="Colour ${a}"></button>`).join('');
+
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.closest('dialog'))return;
+ if(t.dataset.f){setF(t.dataset.f,t.value)}
+ else{const en=t.closest('[data-list]');if(!en||!t.dataset.k)return;S[en.dataset.list][+en.dataset.i][t.dataset.k]=t.value;
+  if(t.dataset.k==='title'){const h=en.querySelector('h3 span');if(h)h.textContent=t.value||'New job'}}
+ changed();
+});
+
+/* ---------- toast + undo ---------- */
+let toastT=0,undoFn=null;
+function toast(msg,undo){$('#toastMsg').textContent=msg;undoFn=undo||null;$('#toastUndo').hidden=!undo;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),undo?7000:3500)}
+$('#toastUndo').addEventListener('click',()=>{if(undoFn){undoFn();undoFn=null;toast('Change undone')}});
+
+/* ---------- AI ---------- */
+const PROMPTS={
+ summary:d=>`Write the professional summary for a ${d.doc==='cv'?'CV':'resume'}.
+Target role: ${d.role||'not given'}
+Work history: ${d.exp||'not given'}
+Education: ${d.edu||'not given'}
+Skills: ${d.skills||'not given'}
+Current draft (may be empty): ${d.summary||''}
+Rules: 3 or 4 sentences, 55 to 90 words. Implied first person: no "I", no name. Specific and plain, no clichés such as "hardworking", "team player", "go-getter", "results-driven", "passionate". Never invent employers, numbers, qualifications or years that are not given above. British English. Reply with the summary text only.`,
+ bullets:d=>`You are an expert CV writer. ${d.bullets.trim()?'Rewrite these achievement bullets':'Write 3 or 4 starter achievement bullets'} for the job "${d.title||'unspecified'}" at "${d.org||'unspecified'}".
+${d.bullets.trim()?'Bullets:\n'+d.bullets:''}
+Rules: each bullet starts with a strong ${d.current?'present':'past'}-tense action verb, is one line of at most 25 words, and shows impact or scope. Keep every fact given; never invent numbers or results. Where a figure would strengthen a bullet, insert a placeholder such as [X%] or [number] for the person to fill in. British English. No full stops at the end.
+Reply with JSON only: {"bullets":["..."]}`,
+ skills:d=>`Suggest 10 skills for a CV targeting the role "${d.role||'general professional'}".
+Work history: ${d.exp||'not given'}
+Already listed (exclude these): ${d.skills||'none'}
+Mix technical skills and tools used in that field (including in Nigeria where relevant) with two or three specific soft skills. Each skill 1 to 4 words.
+Reply with JSON only: {"skills":["..."]}`,
+ match:d=>d.jd.trim()?`Act as an experienced Nigerian recruiter and an applicant-tracking system. Compare the CV with the job advert.
+JOB ADVERT:
+${d.jd}
+CV:
+${d.cv}
+Reply with JSON only: {"score": integer 0-100 for how well the CV matches the advert, "matched": [up to 10 key requirements or keywords the CV already shows], "missing": [up to 10 important requirements or keywords that are missing or weak], "tips": [3 to 6 specific edits, one sentence each], "summary": "a 55-90 word professional summary tailored to this job, using only facts in the CV, no name, no 'I'"}`
+ :`Act as an experienced Nigerian recruiter. Review this CV for a "${d.role||'general'}" role.
+CV:
+${d.cv}
+Reply with JSON only: {"score": integer 0-100 for overall quality, "matched": [up to 6 strengths], "missing": [up to 6 gaps or weaknesses], "tips": [3 to 6 specific edits, one sentence each], "summary": "an improved 55-90 word professional summary using only facts in the CV, no name, no 'I'"}`
+};
+function parseJSON(t){const s=String(t),a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)throw new Error('bad');return JSON.parse(s.slice(a,b+1))}
+async function ai(task,data,json){
+ if(isClaude()){
+  const s=await cap('sample');if(!s)throw new Error('AI help is not available in this view.');
+  const prompt=PROMPTS[task](data),opts={modelTier:task==='skills'?'quick':'default'};
+  try{return json?await s.json(prompt,opts):(await s(prompt,opts)).text.trim()}
+  catch(e){throw new Error(e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e&&e.code==='not_granted'?'AI access was not allowed.':'The AI could not respond. Please try again.')}
+ }
+ let r;try{r=await fetch(CONFIG.aiEndpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task,data})})}catch(e){throw new Error('Check your internet connection and try again.')}
+ if(!r.ok)throw new Error(r.status===429?'Too many requests just now. Try again in a minute.':'The AI could not respond. Please try again.');
+ const j=await r.json();return json?parseJSON(j.text):String(j.text||'').trim();
+}
+async function busy(btn,errEl,fn){
+ const html=btn.innerHTML;btn.disabled=true;btn.textContent='Working…';if(errEl)errEl.textContent='';
+ try{await fn()}catch(e){if(errEl)errEl.textContent=e.message||'Something went wrong.'}finally{btn.disabled=false;btn.innerHTML=html}
+}
+const expBrief=()=>S.exp.filter(x=>x.title||x.org).map(x=>`${x.title} at ${x.org} (${dates(x)}): ${lines(x.bullets).join('; ')}`).join(' | ');
+const strs=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,300)):[];
+
+async function genSummary(btn){await busy(btn,$('#sumErr'),async()=>{
+ const old=S.summary;
+ const t=await ai('summary',{doc:S.doc,role:S.p.role,exp:expBrief(),edu:S.edu.map(x=>[x.qual,x.inst,x.note].filter(Boolean).join(', ')).join('; '),skills:S.skills,summary:S.summary},false);
+ if(!t)throw new Error('No text came back. Please try again.');
+ S.summary=t.slice(0,1200);fillFields();changed();toast('Summary written',()=>{S.summary=old;fillFields();changed()});
+})}
+async function polish(btn,i){await busy(btn,$('#pErr'+i),async()=>{
+ const x=S.exp[i],old=x.bullets;
+ const r=await ai('bullets',{title:x.title,org:x.org,bullets:x.bullets,current:/present|current|now/i.test(x.end)},true);
+ const b=strs(r&&r.bullets);if(!b.length)throw new Error('No bullets came back. Please try again.');
+ x.bullets=b.join('\n');renderLists();changed();toast('Bullets polished. Fill in any [placeholders].',()=>{x.bullets=old;renderLists();changed()});
+})}
+async function suggestSkills(btn){await busy(btn,$('#skErr'),async()=>{
+ const r=await ai('skills',{role:S.p.role,exp:expBrief(),skills:S.skills},true);
+ const have=list(S.skills).map(s=>s.toLowerCase());
+ const sk=strs(r&&r.skills).filter(s=>!have.includes(s.toLowerCase())).slice(0,12);
+ $('#skillSugg').innerHTML=sk.length?sk.map(s=>`<button class="chip" data-act="add-skill" data-v="${esc(s)}">+ ${esc(s)}</button>`).join(''):'<p class="hint">No new suggestions. Your list looks complete.</p>';
+})}
+async function match(btn){await busy(btn,$('#mErr'),async()=>{
+ const hasJD=!!S.jd.trim();
+ const r=await ai('match',{jd:S.jd.slice(0,8000),cv:cvText(),role:S.p.role},true);
+ const sc=Math.max(0,Math.min(100,Math.round(+r.score||0)));
+ const m=strs(r.matched),mi=strs(r.missing),tips=strs(r.tips),sum=typeof r.summary==='string'?r.summary.trim().slice(0,1200):'';
+ const li=a=>a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="hint">None</p>';
+ $('#matchOut').innerHTML=`<div class="result"><div class="score"><b>${sc}</b><div style="flex:1"><div class="hint">${hasJD?'Match with this job':'Overall CV score'} out of 100</div><div class="meter"><i style="width:${sc}%"></i></div></div></div>
+  <h4>${hasJD?'Already on your CV':'Strengths'}</h4>${li(m)}<h4>${hasJD?'Missing or weak':'Gaps'}</h4>${li(mi)}<h4>What to change</h4>${li(tips)}
+  ${sum?`<h4>${hasJD?'Summary tailored to this job':'Suggested summary'}</h4><p id="sugSum"></p><div class="row"><button class="btn sm" data-act="apply-summary">Use this summary</button></div>`:''}</div>`;
+ if(sum)$('#sugSum').textContent=sum;
+ $('#matchOut').dataset.sum=sum;
+})}
+
+/* ---------- DOCX (Word) builder: hand-made Office Open XML in a stored zip ---------- */
+const xe=s=>String(s??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const wr=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}<w:sz w:val="${Math.round((o.sz||10.5)*2)}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r>`;
+const wp=(runs,o={})=>`<w:p><w:pPr>${o.border?`<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="${o.border}"/></w:pBdr>`:''}${o.tab?'<w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs>':''}<w:spacing w:before="${o.before||0}" w:after="${o.after??60}"/>${o.ind?'<w:ind w:left="360" w:hanging="220"/>':''}</w:pPr>${runs}</w:p>`;
+function buildDocx(){
+ const A=S.accent.slice(1).toUpperCase(),p=S.p,cv=isCV(),B=[];
+ const H=t=>B.push(wp(wr(t,{b:1,sz:12,c:A}),{before:220,after:80,border:A}));
+ const bl=t=>B.push(wp(wr('•  '+t),{ind:1,after:30}));
+ B.push(wp(wr(p.name||'Your name',{b:1,sz:22,c:A}),{after:20}));
+ if(p.role)B.push(wp(wr(p.role,{sz:12.5,c:'3C4656'}),{after:40}));
+ const c=[p.email,p.phone,p.loc,p.link].filter(Boolean).join('  |  ');if(c)B.push(wp(wr(c,{sz:9.5,c:'3C4656'}),{after:80}));
+ if(S.summary.trim()){H(cv?'Profile':'Summary');B.push(wp(wr(S.summary.trim())))}
+ const ex=S.exp.filter(x=>x.title||x.org);
+ if(ex.length){H('Experience');ex.forEach((x,i)=>{B.push(wp(wr(x.title,{b:1,sz:11})+'<w:r><w:tab/></w:r>'+wr(dates(x),{c:'5A6474',sz:10}),{tab:1,after:0,before:i?120:0}));
+  const sub=[x.org,x.loc].filter(Boolean).join(', ');if(sub)B.push(wp(wr(sub,{i:1,c:'3C4656'}),{after:40}));lines(x.bullets).forEach(bl)})}
+ const ed=S.edu.filter(x=>x.qual||x.inst);
+ if(ed.length){H('Education');ed.forEach((x,i)=>{B.push(wp(wr(x.qual,{b:1,sz:11})+'<w:r><w:tab/></w:r>'+wr(x.year,{c:'5A6474',sz:10}),{tab:1,after:0,before:i?100:0}));
+  const sub=[x.inst,x.note].filter(Boolean).join(' · ');if(sub)B.push(wp(wr(sub,{i:1,c:'3C4656'})))})}
+ if(list(S.skills).length){H('Skills');B.push(wp(wr(list(S.skills).join(' · '))))}
+ if(lines(S.certs).length){H('Certifications');lines(S.certs).forEach(bl)}
+ if(S.langs.trim()){H('Languages');B.push(wp(wr(S.langs.trim())))}
+ if(S.nysc.trim()){H('NYSC');B.push(wp(wr(S.nysc.trim())))}
+ if(cv&&S.interests.trim()){H('Interests');B.push(wp(wr(S.interests.trim())))}
+ if(cv&&S.refs.trim()){H('Referees');S.refs.trim().split('\n').forEach(l=>B.push(wp(wr(l),{after:20})))}
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${B.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+ return zip([
+  ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+  ['word/document.xml',doc]]);
+}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(~c)>>>0};
+function zip(files){
+ const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ for(const [name,str] of files){
+  const nb=enc.encode(name),db=enc.encode(str),crc=crc32(db);
+  const h=new DataView(new ArrayBuffer(30));
+  [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,0,2],[12,0x21,2],[14,crc,4],[18,db.length,4],[22,db.length,4],[26,nb.length,2],[28,0,2]].forEach(([o,v,s])=>s===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+  parts.push(new Uint8Array(h.buffer),nb,db);
+  const c=new DataView(new ArrayBuffer(46));
+  [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,0,2],[14,0x21,2],[16,crc,4],[20,db.length,4],[24,db.length,4],[28,nb.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,s])=>s===4?c.setUint32(o,v,true):c.setUint16(o,v,true));
+  cen.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+db.length;
+ }
+ const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function printHTML(){
+ return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(S.p.name||'CV')}</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>${$('#cvcss').textContent}
+body{margin:0;background:#e9edf2}.cv{margin:24px auto;box-shadow:0 6px 30px rgba(0,0,0,.15)}
+.tip{max-width:794px;margin:16px auto 0;font:15px/1.5 Arial,sans-serif;background:#003e51;color:#fff;padding:12px 16px;border-radius:10px}
+@page{size:A4;margin:0}@media print{body{background:#fff}.tip{display:none}.cv{margin:0;box-shadow:none;min-height:297mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head>
+<body><div class="tip">To save as PDF: press Ctrl+P (Cmd+P on Mac, or Share → Print on a phone) and choose "Save as PDF". This note won't print.</div>${cvHTML(S.tpl)}</body></html>`;
+}
+const fileBase=()=>((S.p.name||'My').trim().replace(/[^\w\- ]+/g,'').replace(/\s+/g,'_')||'My')+'_'+(isCV()?'CV':'Resume');
+async function saveFile(name,data){
+ if(isClaude()){
+  const d=await cap('downloads');if(!d)throw new Error('Downloads are not available in this view. Use "Copy as text" instead.');
+  try{await d.save({filename:name,data});return true}
+  catch(e){if(e&&e.code==='declined')return false;throw new Error(e&&e.code==='host_unavailable'?'This app cannot save files. Open the page in a browser to download.':e&&e.code==='rate_limited'?'One download at a time. Try again in a moment.':'The download did not complete. Please try again.')}
+ }
+ const blob=data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return true;
+}
+
+/* ---------- lead capture (NDPA: explicit, unbundled consent) ---------- */
+const leadDone=()=>!!store.get(LKEY);
+function openDlg(id){const d=$(id);if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')}
+function closeDlgs(){$$('dialog').forEach(d=>{if(d.open)d.close?d.close():d.removeAttribute('open')})}
+$('#privText').innerHTML=$('#privText2').innerHTML=$('#privTpl').innerHTML;
+async function saveLead(lead){
+ if(isClaude()){
+  try{const db=await cap('db'),u=await cap('user');const id=u&&await u.id();if(db&&id)await db.collection('leads').doc(id).set(lead)}catch(e){}
+  return;
+ }
+ try{await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(lead)})}catch(e){}
+}
+$('#leadForm').addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ const name=$('#lName').value.trim(),email=$('#lEmail').value.trim(),err=$('#lErr');
+ if(name.length<2){err.textContent='Please enter your name.';$('#lName').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='Please enter a valid email address.';$('#lEmail').focus();return}
+ if(!$('#lConsent').checked){err.textContent='Please tick the consent box to continue.';return}
+ err.textContent='';$('#lSubmit').disabled=true;
+ await saveLead({name:name.slice(0,120),email:email.slice(0,160),phone:$('#lPhone').value.trim().slice(0,40),status:$('#lStatus').value,targetRole:(S.p.role||'').slice(0,120),
+  consent:true,marketing:$('#lMkt').checked,consentVersion:CONSENT_VERSION,consentAt:new Date().toISOString(),source:'cv-builder'});
+ store.set(LKEY,{at:Date.now()});$('#lSubmit').disabled=false;closeDlgs();openDlg('#expDlg');
+});
+async function doExport(kind,btn){
+ const err=$('#dErr');err.textContent='';btn.disabled=true;
+ try{
+  let ok=true;
+  if(kind==='docx')ok=await saveFile(fileBase()+'.docx',buildDocx());
+  if(kind==='html')ok=await saveFile(fileBase()+'.html',printHTML());
+  if(kind==='txt')ok=await saveFile(fileBase()+'.txt',cvText());
+  if(ok)toast('Download ready');
+ }catch(e){err.textContent=e.message}finally{btn.disabled=false}
+}
+
+/* ---------- owner: leads ---------- */
+let leadsCache=[];
+async function showLeads(){
+ openDlg('#leadsDlg');$('#leadsInfo').textContent='Loading…';$('#leadsTable').innerHTML='';
+ try{const db=await cap('db');const snap=await db.collection('leads').orderBy('consentAt','desc').limit(1000).get();
+  leadsCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $('#leadsInfo').textContent=leadsCache.length?`${leadsCache.length} people downloaded. Delete a row when someone asks to be erased.`:'No leads yet.';
+  $('#leadsTable').innerHTML=leadsCache.length?`<table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Stage</th><th>Role</th><th>Tips</th><th>Date</th><th></th></tr></thead><tbody>${leadsCache.map(l=>`<tr><td>${esc(l.name)}</td><td>${esc(l.email)}</td><td>${esc(l.phone)}</td><td>${esc(l.status)}</td><td>${esc(l.targetRole)}</td><td>${l.marketing?'Yes':'No'}</td><td>${esc(String(l.consentAt||'').slice(0,10))}</td><td><button class="btn sm ghost" data-act="del-lead" data-id="${esc(l.id)}">Delete</button></td></tr>`).join('')}</tbody></table>`:'';
+ }catch(e){$('#leadsInfo').textContent='Leads could not be loaded right now.'}
+}
+(async()=>{const u=await cap('user');if(u&&await u.isOwner().catch(()=>false))$('#leadsBtn').hidden=false})();
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act,i=+b.dataset.i;
+ if(a==='add-exp'){S.exp.push(newExp());renderLists();changed();$('#expList').lastElementChild.querySelector('input').focus()}
+ else if(a==='add-edu'){S.edu.push(newEdu());renderLists();changed();$('#eduList').lastElementChild.querySelector('input').focus()}
+ else if(a==='del'){const L=S[b.dataset.l],old=L[i];L.splice(i,1);if(!L.length)L.push(b.dataset.l==='exp'?newExp():newEdu());renderLists();changed();toast('Removed',()=>{L.splice(i,0,old);renderLists();changed()})}
+ else if(a==='up'){const L=S[b.dataset.l];[L[i-1],L[i]]=[L[i],L[i-1]];renderLists();changed()}
+ else if(a==='tpl'){S.tpl=b.dataset.v;changed()}
+ else if(a==='doc'){S.doc=b.dataset.v;changed()}
+ else if(a==='accent'&&ACCENTS.includes(b.dataset.v)){S.accent=b.dataset.v;changed()}
+ else if(a==='blank'){const old=S;S=BLANK();fillFields();renderLists();changed();toast('Started a blank CV',()=>{S=old;fillFields();renderLists();changed()})}
+ else if(a==='gen-summary')genSummary(b);
+ else if(a==='polish')polish(b,i);
+ else if(a==='suggest-skills')suggestSkills(b);
+ else if(a==='add-skill'){S.skills=[...list(S.skills),b.dataset.v].join(', ');fillFields();b.remove();changed()}
+ else if(a==='match')match(b);
+ else if(a==='apply-summary'){const old=S.summary;S.summary=$('#matchOut').dataset.sum||S.summary;fillFields();changed();toast('Summary updated',()=>{S.summary=old;fillFields();changed()})}
+ else if(a==='export'){closeDlgs();openDlg(leadDone()?'#expDlg':'#leadDlg')}
+ else if(a==='dl-docx')doExport('docx',b);
+ else if(a==='dl-html')doExport('html',b);
+ else if(a==='dl-txt')doExport('txt',b);
+ else if(a==='copy-text'){try{await navigator.clipboard.writeText(cvText());toast('CV copied as text')}catch(e){$('#dErr').textContent='Copying was blocked here. Use the .txt download instead.'}}
+ else if(a==='privacy')openDlg('#privDlg');
+ else if(a==='close')closeDlgs();
+ else if(a==='leads')showLeads();
+ else if(a==='del-lead'){try{const db=await cap('db');await db.collection('leads').doc(b.dataset.id).delete();showLeads()}catch(e){$('#leadsInfo').textContent='Could not delete. Try again.'}}
+ else if(a==='copy-csv'){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=['Name,Email,Phone,Stage,Target role,Marketing consent,Consent date',...leadsCache.map(l=>[l.name,l.email,l.phone,l.status,l.targetRole,l.marketing?'Yes':'No',l.consentAt].map(q).join(','))].join('\n');try{await navigator.clipboard.writeText(csv);toast('Leads copied as CSV')}catch(e){$('#leadsInfo').textContent='Copying was blocked here.'}}
+ else if(a==='view'){const pv=b.dataset.v==='preview';$('#work').classList.toggle('show-preview',pv);$$('[data-act=view]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===b.dataset.v));if(pv)fit();window.scrollTo({top:$('#work').offsetTop-60})}
+});
+
+fillFields();renderLists();renderPreview();
+if(document.fonts)document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>
